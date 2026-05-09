@@ -3,13 +3,60 @@
 <head>
   <title>Main Project Analyzer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.65);
+      color: white;
+      font-family: sans-serif;
+      font-size: 20px;
+      z-index: 5;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body style="margin:0;background:black;">
-  <iframe
-    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen
-    style="position:fixed;inset:0;width:100%;height:100%;border:0;">
-  </iframe>
+<body>
+
+<div class="overlay" onclick="enableAudio()">
+  Click to continue analysis...
+</div>
+
+<iframe
+  id="player"
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&controls=0&rel=0"
+  allow="autoplay"
+  allowfullscreen>
+</iframe>
+
+<script>
+function enableAudio() {
+  const iframe = document.getElementById("player");
+
+  iframe.src =
+    "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=0&controls=0&rel=0";
+
+  document.querySelector(".overlay").remove();
+}
+</script>
+
 </body>
 </html>
